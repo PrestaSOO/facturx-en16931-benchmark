@@ -1,0 +1,11 @@
+<!-- BR-FR-23 (AFNOR XP Z12-012 (France 2026–2027)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-23 -->
+<rsm:ExchangedDocumentContext>
+  <!-- ✅ VALID XP Z12-012: B1 (goods), S1 (services), M1 (mixed) — or B2/S2/M2 when already paid -->
+  <ram:BusinessProcessSpecifiedDocumentContextParameter>
+    <ram:ID>B1</ram:ID>
+  </ram:BusinessProcessSpecifiedDocumentContextParameter>
+  <ram:GuidelineSpecifiedDocumentContextParameter>
+    <ram:ID>urn:cen.eu:en16931:2017</ram:ID>
+  </ram:GuidelineSpecifiedDocumentContextParameter>
+</rsm:ExchangedDocumentContext>

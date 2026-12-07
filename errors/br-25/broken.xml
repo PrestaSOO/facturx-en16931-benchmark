@@ -1,0 +1,11 @@
+<!-- BR-25 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-25 -->
+<ram:IncludedSupplyChainTradeLineItem>
+  <ram:SpecifiedTradeProduct>
+    <!-- ❌ INVALID BR-25: Empty Item Name (BT-153) & missing unitCode on BilledQuantity -->
+    <ram:Name></ram:Name>
+  </ram:SpecifiedTradeProduct>
+  <ram:SpecifiedLineTradeDelivery>
+    <ram:BilledQuantity>0</ram:BilledQuantity>
+  </ram:SpecifiedLineTradeDelivery>
+</ram:IncludedSupplyChainTradeLineItem>

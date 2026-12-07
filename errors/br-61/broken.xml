@@ -1,0 +1,6 @@
+<!-- BR-61 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-61 -->
+<!-- ❌ INVALID BR-61: TypeCode 30 or 58 (bank transfer / SEPA) without PayeePartyCreditorFinancialAccount / IBANID -->
+<ram:SpecifiedTradeSettlementPaymentMeans>
+  <ram:TypeCode>30</ram:TypeCode>
+</ram:SpecifiedTradeSettlementPaymentMeans>

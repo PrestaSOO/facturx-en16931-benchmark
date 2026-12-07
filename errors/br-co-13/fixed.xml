@@ -1,0 +1,11 @@
+<!-- BR-CO-13 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-co-13 -->
+<ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+  <ram:LineTotalAmount>150.00</ram:LineTotalAmount>
+  <ram:AllowanceTotalAmount>15.00</ram:AllowanceTotalAmount>
+  <!-- ✅ VALID EN 16931: BT-109 = 150.00 - 15.00 = 135.00 -->
+  <ram:TaxBasisTotalAmount>135.00</ram:TaxBasisTotalAmount>
+  <ram:TaxTotalAmount currencyID="EUR">27.00</ram:TaxTotalAmount>
+  <ram:GrandTotalAmount>162.00</ram:GrandTotalAmount>
+  <ram:DuePayableAmount>162.00</ram:DuePayableAmount>
+</ram:SpecifiedTradeSettlementHeaderMonetarySummation>

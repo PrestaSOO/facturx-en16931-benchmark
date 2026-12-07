@@ -1,0 +1,15 @@
+<!-- BR-FR-12 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-12 -->
+<!-- ❌ INVALID BR-FR-12: BuyerTradeParty has no URIUniversalCommunication (missing BT-49) -->
+<ram:BuyerTradeParty>
+  <ram:Name>Boulangerie Durand SARL</ram:Name>
+  <ram:SpecifiedLegalOrganization>
+    <ram:ID schemeID="0002">732829320</ram:ID>
+  </ram:SpecifiedLegalOrganization>
+  <ram:PostalTradeAddress>
+    <ram:PostcodeCode>69002</ram:PostcodeCode>
+    <ram:LineOne>8 Avenue Victor Hugo</ram:LineOne>
+    <ram:CityName>Lyon</ram:CityName>
+    <ram:CountryID>FR</ram:CountryID>
+  </ram:PostalTradeAddress>
+</ram:BuyerTradeParty>

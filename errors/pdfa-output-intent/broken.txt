@@ -1,0 +1,7 @@
+<!-- PDFA-3B-ICC (ISO 19005-3 (PDF/A-3 & Factur-X XMP)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/pdfa-output-intent -->
+<!-- ❌ INVALID PDF/A-3 (veraPDF 6.2.4): Standard Chromium / TCPDF / Dompdf output -->
+%PDF-1.7
+/Catalog << /Type /Catalog /Pages 2 0 R >>
+<!-- Missing /OutputIntents [ << /S /GTS_PDFA1 /DestOutputProfile sRGB.icc >> ] -->
+<!-- Missing /AF [ factur-x.xml ] and subset-embedded fonts -->

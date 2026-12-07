@@ -1,0 +1,7 @@
+<!-- BR-FR-01 (AFNOR XP Z12-012 (France 2026–2027)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-01 -->
+<rsm:ExchangedDocument>
+  <!-- ✅ VALID XP Z12-012: compact sequential invoice number <= 35 characters -->
+  <ram:ID>FA-2026-000142</ram:ID>
+  <ram:TypeCode>380</ram:TypeCode>
+</rsm:ExchangedDocument>

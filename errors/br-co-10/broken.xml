@@ -1,0 +1,21 @@
+<!-- BR-CO-10 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-co-10 -->
+<!-- Line 1 net = 49.50, Line 2 net = 25.00 => sum = 74.50 -->
+<ram:IncludedSupplyChainTradeLineItem>
+  <ram:SpecifiedLineTradeSettlement>
+    <ram:SpecifiedTradeSettlementLineMonetarySummation>
+      <ram:LineTotalAmount>49.50</ram:LineTotalAmount>
+    </ram:SpecifiedTradeSettlementLineMonetarySummation>
+  </ram:SpecifiedLineTradeSettlement>
+</ram:IncludedSupplyChainTradeLineItem>
+<ram:IncludedSupplyChainTradeLineItem>
+  <ram:SpecifiedLineTradeSettlement>
+    <ram:SpecifiedTradeSettlementLineMonetarySummation>
+      <ram:LineTotalAmount>25.00</ram:LineTotalAmount>
+    </ram:SpecifiedTradeSettlementLineMonetarySummation>
+  </ram:SpecifiedLineTradeSettlement>
+</ram:IncludedSupplyChainTradeLineItem>
+<!-- ❌ INVALID BR-CO-10: header BT-106 includes 10.00 shipping that was NOT added as a line -->
+<ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+  <ram:LineTotalAmount>84.50</ram:LineTotalAmount>
+</ram:SpecifiedTradeSettlementHeaderMonetarySummation>

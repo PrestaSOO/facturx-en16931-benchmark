@@ -1,0 +1,8 @@
+<!-- BR-FR-23 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-23 -->
+<rsm:ExchangedDocumentContext>
+  <!-- ❌ INVALID XP Z12-012: Missing BusinessProcessSpecifiedDocumentContextParameter (BT-23) for French B2B -->
+  <ram:GuidelineSpecifiedDocumentContextParameter>
+    <ram:ID>urn:cen.eu:en16931:2017</ram:ID>
+  </ram:GuidelineSpecifiedDocumentContextParameter>
+</rsm:ExchangedDocumentContext>

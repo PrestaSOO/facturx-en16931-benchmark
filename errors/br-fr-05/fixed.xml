@@ -1,0 +1,20 @@
+<!-- BR-FR-05 (AFNOR XP Z12-012 (France 2026–2027)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-05 -->
+<!-- ✅ VALID AFNOR XP Z12-012 (BR-FR-05): Three distinct IncludedNote entries with PMD, PMT, and AAB -->
+<rsm:ExchangedDocument>
+  <ram:ID>FA-2026-0042</ram:ID>
+  <ram:TypeCode>380</ram:TypeCode>
+  <ram:IssueDateTime><udt:DateTimeString format="102">20260915</udt:DateTimeString></ram:IssueDateTime>
+  <ram:IncludedNote>
+    <ram:Content>Pénalités de retard : 3 fois le taux d&apos;intérêt légal en vigueur.</ram:Content>
+    <ram:SubjectCode>PMD</ram:SubjectCode>
+  </ram:IncludedNote>
+  <ram:IncludedNote>
+    <ram:Content>Indemnité forfaitaire pour frais de recouvrement : 40 EUR (art. D441-5 C. com.).</ram:Content>
+    <ram:SubjectCode>PMT</ram:SubjectCode>
+  </ram:IncludedNote>
+  <ram:IncludedNote>
+    <ram:Content>Pas d&apos;escompte en cas de paiement anticipé.</ram:Content>
+    <ram:SubjectCode>AAB</ram:SubjectCode>
+  </ram:IncludedNote>
+</rsm:ExchangedDocument>

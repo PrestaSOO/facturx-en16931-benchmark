@@ -1,0 +1,19 @@
+<!-- BR-FR-12 (AFNOR XP Z12-012 (France 2026–2027)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-12 -->
+<!-- ✅ VALID AFNOR XP Z12-012 (BR-FR-12): Buyer electronic address BT-49 with EAS schemeID -->
+<ram:BuyerTradeParty>
+  <ram:Name>Boulangerie Durand SARL</ram:Name>
+  <ram:SpecifiedLegalOrganization>
+    <ram:ID schemeID="0002">732829320</ram:ID>
+  </ram:SpecifiedLegalOrganization>
+  <ram:PostalTradeAddress>
+    <ram:PostcodeCode>69002</ram:PostcodeCode>
+    <ram:LineOne>8 Avenue Victor Hugo</ram:LineOne>
+    <ram:CityName>Lyon</ram:CityName>
+    <ram:CountryID>FR</ram:CountryID>
+  </ram:PostalTradeAddress>
+  <!-- Use schemeID="0225" for French PPF directory routing ID (SIREN/SIRET) or schemeID="EM" for email -->
+  <ram:URIUniversalCommunication>
+    <ram:URIID schemeID="0225">732829320</ram:URIID>
+  </ram:URIUniversalCommunication>
+</ram:BuyerTradeParty>

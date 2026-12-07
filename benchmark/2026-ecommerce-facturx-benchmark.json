@@ -1,0 +1,185 @@
+{
+  "title": "2026 E-Commerce Factur-X & ZUGFeRD Compliance Benchmark",
+  "auditDate": "2026-12-07",
+  "validatorEngine": "Mustangproject CLI 2.26.0 + veraPDF (ISO 19005-3)",
+  "canonicalUrls": {
+    "en": "https://facturx.prestasoo.com/benchmark",
+    "fr": "https://facturx.prestasoo.com/fr/benchmark",
+    "de": "https://facturx.prestasoo.com/de/benchmark"
+  },
+  "summary": {
+    "platformsTested": 3,
+    "nativePassRatePercent": 0,
+    "recurringErrorFamiliesDocumented": 21
+  },
+  "matrix": [
+    {
+      "criterion": "ISO 19005-3 PDF/A-3b Container (veraPDF)",
+      "prestashop": "Fail (TCPDF outputs PDF 1.7, no sRGB ICC)",
+      "woocommerce": "None (no built-in PDF generator)",
+      "shopify": "Fail (HTML/browser PDF 1.7)",
+      "docucompliance": "Pass (PDF/A-3b + sRGB OutputIntent)"
+    },
+    {
+      "criterion": "Embedded factur-x.xml + XMP ConformanceLevel",
+      "prestashop": "Missing",
+      "woocommerce": "Missing",
+      "shopify": "Missing",
+      "docucompliance": "Pass (CII D22B EN 16931 + XMP)"
+    },
+    {
+      "criterion": "EN 16931 Rounding & Totals (BR-CO-10..25)",
+      "prestashop": "At risk (order_details.tax_rate = 0.000 legacy rows)",
+      "woocommerce": "At risk (negative fee_lines, cent drift)",
+      "shopify": "At risk (discount_allocations double-subtraction)",
+      "docucompliance": "Validated 0-error before delivery"
+    },
+    {
+      "criterion": "France 2026–2027 XP Z12-012 (SIREN, BT-23, PMD/PMT/AAB)",
+      "prestashop": "Missing",
+      "woocommerce": "Missing (fragmented VAT/SIREN meta keys)",
+      "shopify": "Missing (no native SIREN / EU VAT fields)",
+      "docucompliance": "Pass (Auto-enforced for FR sellers)"
+    },
+    {
+      "criterion": "Germany ZUGFeRD 2.3 / EN 16931 (B2B Mandate)",
+      "prestashop": "Missing",
+      "woocommerce": "Missing",
+      "shopify": "Missing",
+      "docucompliance": "Pass (Mustangproject 2.26 verified)"
+    },
+    {
+      "criterion": "Gap-Free Sequential Numbering",
+      "prestashop": "Partial (order vs invoice gaps on cancellation)",
+      "woocommerce": "Fail (WordPress post IDs have gaps)",
+      "shopify": "Fail (order #1001 is not a tax invoice series)",
+      "docucompliance": "Pass (Strict PostgreSQL serializable sequence)"
+    },
+    {
+      "criterion": "1-Click EN 16931 Credit Notes (TypeCode 381)",
+      "prestashop": "Visual PDF slip only (no CII 381 XML)",
+      "woocommerce": "None natively",
+      "shopify": "Refund receipt only (no 381 XML)",
+      "docucompliance": "Pass (Positive amounts + BT-25 reference)"
+    },
+    {
+      "criterion": "10-Year Accountant Export (ZIP + SHA-256)",
+      "prestashop": "Manual PDF export only",
+      "woocommerce": "Requires custom scripts/plugins",
+      "shopify": "Manual CSV only",
+      "docucompliance": "Pass (PDF/A-3b + XML + CSV + SHA-256)"
+    }
+  ],
+  "platformFindings": [
+    {
+      "platform": "prestashop",
+      "name": "PrestaShop 8.2.9 & 9.2.1",
+      "testedVersion": "PrestaShop 8.2.9 LTS & PrestaShop 9.2.1 (Webservice REST + Bridge)",
+      "nativeResult": "FAIL — PDF 1.7 without PDF/A-3b or factur-x.xml",
+      "failures": [
+        "Native PDFs fail ISO 19005-3 (veraPDF 6.2.4) because TCPDF neither embeds an sRGB ICC profile nor attaches factur-x.xml.",
+        "Historical and some third-party cart rules leave order_details.tax_rate at '0.000' even when tax_incl > tax_excl, breaking BR-S-08 and BR-CO-14 if exported naively.",
+        "Virtual products set id_address_delivery = '0', causing connectors to crash or emit missing delivery/address fields.",
+        "Missing mandatory French B2B fields: seller/buyer SIREN (BR-FR-10), BT-23 billing framework (BR-FR-23), electronic routing addresses (BR-FR-12 / BR-FR-13), and PMD/PMT/AAB notes (BR-FR-05)."
+      ],
+      "triggeredErrors": [
+        {
+          "slug": "pdfa-output-intent",
+          "code": "PDFA-3B-ICC",
+          "guideUrl": "https://facturx.prestasoo.com/errors/pdfa-output-intent"
+        },
+        {
+          "slug": "br-fr-05",
+          "code": "BR-FR-05",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-fr-05"
+        },
+        {
+          "slug": "br-fr-13",
+          "code": "BR-FR-13",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-fr-13"
+        },
+        {
+          "slug": "br-s-08",
+          "code": "BR-S-08",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-s-08"
+        }
+      ]
+    },
+    {
+      "platform": "woocommerce",
+      "name": "WooCommerce 11.3.1 (HPOS)",
+      "testedVersion": "WordPress 6.x + WooCommerce 11.3.1 with High-Performance Order Storage",
+      "nativeResult": "FAIL — No native PDF/A-3b or XML invoice engine",
+      "failures": [
+        "WordPress post/order IDs are shared or skipped across drafts and revisions, violating gap-free sequential tax invoice numbering.",
+        "Negative WooCommerce fee_lines (discounts, loyalty points, gift cards) fail EN 16931 BR-27 / BR-S-08 if mapped as negative item prices instead of BG-20 document allowances.",
+        "B2B VAT and SIREN fields are stored under inconsistent plugin meta keys (_billing_vat_id, _billing_eu_vat_number, _billing_siret), frequently resulting in BR-FR-10 or BR-K-08 rejections.",
+        "Shared PHP hosting lacks Java + Ghostscript, making local Mustangproject / veraPDF validation impossible inside WordPress alone."
+      ],
+      "triggeredErrors": [
+        {
+          "slug": "pdfa-output-intent",
+          "code": "PDFA-3B-ICC",
+          "guideUrl": "https://facturx.prestasoo.com/errors/pdfa-output-intent"
+        },
+        {
+          "slug": "br-25",
+          "code": "BR-25",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-25"
+        },
+        {
+          "slug": "br-co-15",
+          "code": "BR-CO-15",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-co-15"
+        },
+        {
+          "slug": "br-fr-10",
+          "code": "BR-FR-10",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-fr-10"
+        }
+      ]
+    },
+    {
+      "platform": "shopify",
+      "name": "Shopify (Admin API 2026-10)",
+      "testedVersion": "Shopify REST / Admin API 2026-10 + Order Printer",
+      "nativeResult": "FAIL — Visual HTML/PDF receipt only, no XML or PDF/A-3b",
+      "failures": [
+        "Shopify returns BOTH line-level discount_allocations AND order-level total_discounts; naive exporters subtract both and trigger BR-CO-10 / BR-CO-13 / BR-CO-15 mismatches.",
+        "Tax-inclusive European stores experience 1-cent rounding drift between line tax_lines sums and header total_tax (triggering BR-CO-14 / BR-CO-15).",
+        "Shopify checkout has no native SIREN, SIRET, or Chorus Pro routing code fields; merchants must capture them via order note_attributes or metafields.",
+        "Shopify refund objects do not produce EN 16931 TypeCode 381 Credit Notes referencing the original invoice number (BT-25)."
+      ],
+      "triggeredErrors": [
+        {
+          "slug": "br-co-10",
+          "code": "BR-CO-10",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-co-10"
+        },
+        {
+          "slug": "br-co-15",
+          "code": "BR-CO-15",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-co-15"
+        },
+        {
+          "slug": "pdfa-xmp-facturx",
+          "code": "PDFA-XMP-FX",
+          "guideUrl": "https://facturx.prestasoo.com/errors/pdfa-xmp-facturx"
+        },
+        {
+          "slug": "br-fr-23",
+          "code": "BR-FR-23",
+          "guideUrl": "https://facturx.prestasoo.com/errors/br-fr-23"
+        }
+      ]
+    }
+  ],
+  "methodology": [
+    "Validation engine: Mustangproject CLI 2.26.0 (official open-source EN 16931 / Factur-X / ZUGFeRD validator) bundling veraPDF for ISO 19005-3 PDF/A-3 compliance.",
+    "Rule sets tested: EN 16931-1 CII D22B Schematron, Factur-X 1.0x / ZUGFeRD 2.3 XMP metadata, and AFNOR XP Z12-012 (French 2026–2027 B2B reform rules).",
+    "Test scope: Out-of-the-box default invoice exports and standard REST/webhook payloads from PrestaShop 8.2.9 / 9.2.1, WooCommerce 11.3.1 (HPOS), and Shopify API 2026-10. Third-party paid ERP plugins were excluded from the 'Native' column.",
+    "Reproducibility: Anyone can verify their own store's PDF or XML invoice for free using our RAM-only Mustangproject 2.26 validator — zero account required, zero files retained."
+  ],
+  "license": "CC-BY-4.0",
+  "publisher": "PrestaSOO (DocuCompliance)"
+}

@@ -1,0 +1,11 @@
+<!-- BR-E-08 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-e-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ✅ VALID EN 16931: Category E with Art. 293 B du CGI / § 19 UStG legal reason -->
+  <ram:ExemptionReason>TVA non applicable, art. 293 B du CGI</ram:ExemptionReason>
+  <ram:BasisAmount>150.00</ram:BasisAmount>
+  <ram:CategoryCode>E</ram:CategoryCode>
+  <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

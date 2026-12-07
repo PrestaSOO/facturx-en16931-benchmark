@@ -1,0 +1,12 @@
+<!-- BR-FR-10 (AFNOR XP Z12-012 (France 2026–2027)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-10 -->
+<ram:SellerTradeParty>
+  <ram:Name>Atelier Lumière SAS</ram:Name>
+  <!-- ✅ VALID XP Z12-012: Luhn-verified 9-digit SIREN with ISO 6523 schemeID="0002" -->
+  <ram:SpecifiedLegalOrganization>
+    <ram:ID schemeID="0002">552100554</ram:ID>
+  </ram:SpecifiedLegalOrganization>
+  <ram:PostalTradeAddress>
+    <ram:CountryID>FR</ram:CountryID>
+  </ram:PostalTradeAddress>
+</ram:SellerTradeParty>

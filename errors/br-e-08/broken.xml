@@ -1,0 +1,10 @@
+<!-- BR-E-08 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-e-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ❌ INVALID BR-E-10: Category E without mandatory ExemptionReason (BT-120) -->
+  <ram:BasisAmount>150.00</ram:BasisAmount>
+  <ram:CategoryCode>E</ram:CategoryCode>
+  <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

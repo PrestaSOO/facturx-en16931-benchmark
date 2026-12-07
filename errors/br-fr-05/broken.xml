@@ -1,0 +1,12 @@
+<!-- BR-FR-05 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-05 -->
+<!-- ❌ INVALID BR-FR-05: Free-text note without French mandatory SubjectCodes PMD, PMT, AAB -->
+<rsm:ExchangedDocument>
+  <ram:ID>FA-2026-0042</ram:ID>
+  <ram:TypeCode>380</ram:TypeCode>
+  <ram:IssueDateTime><udt:DateTimeString format="102">20260915</udt:DateTimeString></ram:IssueDateTime>
+  <ram:IncludedNote>
+    <ram:Content>Pénalités de retard et indemnité 40 EUR.</ram:Content>
+    <ram:SubjectCode>AAI</ram:SubjectCode>
+  </ram:IncludedNote>
+</rsm:ExchangedDocument>

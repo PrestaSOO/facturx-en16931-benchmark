@@ -1,0 +1,10 @@
+<!-- BR-CO-14 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-co-14 -->
+<!-- ✅ VALID EN 16931: BT-110 strictly equals Σ BT-117 (20.00 + 2.75 = 22.75) -->
+<ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+  <ram:LineTotalAmount>150.00</ram:LineTotalAmount>
+  <ram:TaxBasisTotalAmount>150.00</ram:TaxBasisTotalAmount>
+  <ram:TaxTotalAmount currencyID="EUR">22.75</ram:TaxTotalAmount>
+  <ram:GrandTotalAmount>172.75</ram:GrandTotalAmount>
+  <ram:DuePayableAmount>172.75</ram:DuePayableAmount>
+</ram:SpecifiedTradeSettlementHeaderMonetarySummation>

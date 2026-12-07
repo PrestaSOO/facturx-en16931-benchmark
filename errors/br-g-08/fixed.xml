@@ -1,0 +1,12 @@
+<!-- BR-G-08 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-g-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <ram:ExemptionReason>Export outside the European Union</ram:ExemptionReason>
+  <ram:BasisAmount>400.00</ram:BasisAmount>
+  <ram:CategoryCode>G</ram:CategoryCode>
+  <!-- ✅ VALID EN 16931: Category G with VATEX-EU-G + Seller VAT ID -->
+  <ram:ExemptionReasonCode>VATEX-EU-G</ram:ExemptionReasonCode>
+  <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

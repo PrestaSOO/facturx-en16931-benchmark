@@ -1,0 +1,7 @@
+<!-- PDFA-XMP-FX (ISO 19005-3 (PDF/A-3 & Factur-X XMP)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/pdfa-xmp-facturx -->
+<!-- ❌ INVALID XMP Metadata: Wrong attachment name & missing pdfaExtension schema -->
+<rdf:Description xmlns:fx="urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#">
+  <fx:DocumentFileName>invoice.xml</fx:DocumentFileName>
+  <fx:ConformanceLevel>EN16931</fx:ConformanceLevel>
+</rdf:Description>

@@ -1,0 +1,10 @@
+<!-- BR-S-08 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-s-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>20.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ❌ INVALID BR-S-08: lines at 20% sum to 110.00 minus 10.00 allowance = 100.00, not 110.00 -->
+  <ram:BasisAmount>110.00</ram:BasisAmount>
+  <ram:CategoryCode>S</ram:CategoryCode>
+  <ram:RateApplicablePercent>20.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

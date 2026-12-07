@@ -1,0 +1,10 @@
+<!-- BR-K-08 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-k-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ❌ INVALID BR-K-08 / BR-K-10: Category K missing ExemptionReasonCode & Buyer EU VAT ID -->
+  <ram:BasisAmount>500.00</ram:BasisAmount>
+  <ram:CategoryCode>K</ram:CategoryCode>
+  <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

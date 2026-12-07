@@ -1,0 +1,10 @@
+<!-- BR-AE-08 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-ae-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ❌ INVALID BR-AE-08 / BR-AE-10: Reverse Charge missing VATEX-EU-AE & mismatch on BasisAmount -->
+  <ram:BasisAmount>250.00</ram:BasisAmount>
+  <ram:CategoryCode>AE</ram:CategoryCode>
+  <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

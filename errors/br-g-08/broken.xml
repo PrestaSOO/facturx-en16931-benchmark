@@ -1,0 +1,10 @@
+<!-- BR-G-08 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-g-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>0.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ❌ INVALID BR-G-08 / BR-G-10: Export Category G missing VATEX-EU-G -->
+  <ram:BasisAmount>400.00</ram:BasisAmount>
+  <ram:CategoryCode>G</ram:CategoryCode>
+  <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

@@ -1,0 +1,9 @@
+<!-- BR-FR-10 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-10 -->
+<ram:SellerTradeParty>
+  <ram:Name>Atelier Lumière SAS</ram:Name>
+  <!-- ❌ INVALID BR-FR-10: Missing SpecifiedLegalOrganization / 9-digit SIREN (schemeID="0002") -->
+  <ram:PostalTradeAddress>
+    <ram:CountryID>FR</ram:CountryID>
+  </ram:PostalTradeAddress>
+</ram:SellerTradeParty>

@@ -1,0 +1,16 @@
+<!-- BR-CO-25 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-co-25 -->
+<!-- ✅ VALID EN 16931: Add SpecifiedTradePaymentTerms with BT-20 Description and/or BT-9 DueDateDateTime -->
+<ram:SpecifiedTradePaymentTerms>
+  <ram:Description>Net 30 days from invoice date</ram:Description>
+  <ram:DueDateDateTime>
+    <udt:DateTimeString format="102">20270106</udt:DateTimeString>
+  </ram:DueDateDateTime>
+</ram:SpecifiedTradePaymentTerms>
+<ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+  <ram:LineTotalAmount>500.00</ram:LineTotalAmount>
+  <ram:TaxBasisTotalAmount>500.00</ram:TaxBasisTotalAmount>
+  <ram:TaxTotalAmount currencyID="EUR">100.00</ram:TaxTotalAmount>
+  <ram:GrandTotalAmount>600.00</ram:GrandTotalAmount>
+  <ram:DuePayableAmount>600.00</ram:DuePayableAmount>
+</ram:SpecifiedTradeSettlementHeaderMonetarySummation>

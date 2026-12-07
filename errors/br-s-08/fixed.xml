@@ -1,0 +1,10 @@
+<!-- BR-S-08 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-s-08 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>20.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <!-- ✅ VALID EN 16931: BasisAmount (BT-116) matches 20% lines (110.00) minus 20% BG-20 allowance (10.00) -->
+  <ram:BasisAmount>100.00</ram:BasisAmount>
+  <ram:CategoryCode>S</ram:CategoryCode>
+  <ram:RateApplicablePercent>20.00</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>

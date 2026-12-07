@@ -1,0 +1,353 @@
+[
+  {
+    "slug": "br-co-15",
+    "code": "BR-CO-15",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "arithmetic",
+    "affectedTerms": [
+      "BT-112 (GrandTotalAmount)",
+      "BT-109 (TaxBasisTotalAmount)",
+      "BT-110 (TaxTotalAmount)"
+    ],
+    "schematronRule": "GrandTotalAmount (BT-112) = TaxBasisTotalAmount (BT-109) + TaxTotalAmount (BT-110)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-co-15",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-co-15",
+      "de": "https://facturx.prestasoo.com/de/errors/br-co-15"
+    }
+  },
+  {
+    "slug": "br-co-10",
+    "code": "BR-CO-10",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "arithmetic",
+    "affectedTerms": [
+      "BT-106 (LineTotalAmount)",
+      "BT-131 (Invoice line net amount)"
+    ],
+    "schematronRule": "Header LineTotalAmount (BT-106) = Σ Line LineTotalAmount (BT-131)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-co-10",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-co-10",
+      "de": "https://facturx.prestasoo.com/de/errors/br-co-10"
+    }
+  },
+  {
+    "slug": "br-co-13",
+    "code": "BR-CO-13",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "arithmetic",
+    "affectedTerms": [
+      "BT-109 (TaxBasisTotalAmount)",
+      "BT-106 (LineTotalAmount)",
+      "BT-107 (AllowanceTotalAmount)",
+      "BT-108 (ChargeTotalAmount)"
+    ],
+    "schematronRule": "TaxBasisTotalAmount (BT-109) = LineTotalAmount (BT-106) - AllowanceTotalAmount (BT-107) + ChargeTotalAmount (BT-108)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-co-13",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-co-13",
+      "de": "https://facturx.prestasoo.com/de/errors/br-co-13"
+    }
+  },
+  {
+    "slug": "br-co-14",
+    "code": "BR-CO-14",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "arithmetic",
+    "affectedTerms": [
+      "BT-110 (TaxTotalAmount)",
+      "BT-117 (VAT category tax amount)",
+      "BG-23 (ApplicableTradeTax)"
+    ],
+    "schematronRule": "TaxTotalAmount (BT-110) = Σ ApplicableTradeTax/CalculatedAmount (BT-117)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-co-14",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-co-14",
+      "de": "https://facturx.prestasoo.com/de/errors/br-co-14"
+    }
+  },
+  {
+    "slug": "br-co-25",
+    "code": "BR-CO-25",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "payment",
+    "affectedTerms": [
+      "BT-115 (DuePayableAmount)",
+      "BT-9 (DueDateDateTime)",
+      "BT-20 (PaymentTerms Description)"
+    ],
+    "schematronRule": "If DuePayableAmount (BT-115) > 0, then Payment Due Date (BT-9) OR Payment Terms (BT-20) MUST be present",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-co-25",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-co-25",
+      "de": "https://facturx.prestasoo.com/de/errors/br-co-25"
+    }
+  },
+  {
+    "slug": "br-fr-05",
+    "code": "BR-FR-05",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-22 (IncludedNote Content)",
+      "BT-21 (SubjectCode: PMD, PMT, AAB)"
+    ],
+    "schematronRule": "French B2B invoices MUST include three ram:IncludedNote blocks with SubjectCode PMD, PMT, and AAB (Code de commerce art. L441-9)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-05",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-05",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-05"
+    }
+  },
+  {
+    "slug": "br-fr-12",
+    "code": "BR-FR-12",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-49 (Buyer electronic address)",
+      "BT-49-1 (schemeID: 0225 / EM)"
+    ],
+    "schematronRule": "French B2B invoices MUST declare the Buyer electronic address (BT-49) in BuyerTradeParty/URIUniversalCommunication/URIID with a valid EAS schemeID",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-12",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-12",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-12"
+    }
+  },
+  {
+    "slug": "br-fr-13",
+    "code": "BR-FR-13",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-34 (Seller electronic address)",
+      "BT-34-1 (schemeID: 0225 / EM)"
+    ],
+    "schematronRule": "French invoices MUST declare the Seller electronic address (BT-34) in SellerTradeParty/URIUniversalCommunication/URIID with a valid EAS schemeID",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-13",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-13",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-13"
+    }
+  },
+  {
+    "slug": "br-61",
+    "code": "BR-61",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "payment",
+    "affectedTerms": [
+      "BT-81 (Payment means type code)",
+      "BT-84 (Payee IBANID)",
+      "BG-17 (PayeePartyCreditorFinancialAccount)"
+    ],
+    "schematronRule": "If Payment means type code (BT-81) is 30 (Credit transfer) or 58 (SEPA credit transfer), Payee IBAN (BT-84) MUST be provided",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-61",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-61",
+      "de": "https://facturx.prestasoo.com/de/errors/br-61"
+    }
+  },
+  {
+    "slug": "br-s-08",
+    "code": "BR-S-08",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "vat",
+    "affectedTerms": [
+      "BT-116 (BasisAmount)",
+      "BT-131 (LineTotalAmount)",
+      "BT-92 (Document Allowance)"
+    ],
+    "schematronRule": "For each Standard-rated (S) VAT breakdown, BasisAmount (BT-116) = sum(LineNetAmount with same rate) - allowances + charges",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-s-08",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-s-08",
+      "de": "https://facturx.prestasoo.com/de/errors/br-s-08"
+    }
+  },
+  {
+    "slug": "br-k-08",
+    "code": "BR-K-08",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "vat",
+    "affectedTerms": [
+      "BT-118 (CategoryCode = K)",
+      "BT-31 (Seller VAT ID)",
+      "BT-48 (Buyer VAT ID)",
+      "BT-121 (VATEX-EU-IC)"
+    ],
+    "schematronRule": "Intra-Community supply (Category K, 0%) requires Seller EU VAT ID, Buyer EU VAT ID, and exemption reason/code (VATEX-EU-IC)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-k-08",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-k-08",
+      "de": "https://facturx.prestasoo.com/de/errors/br-k-08"
+    }
+  },
+  {
+    "slug": "br-ae-08",
+    "code": "BR-AE-08",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "vat",
+    "affectedTerms": [
+      "BT-118 (CategoryCode = AE)",
+      "BT-116 (BasisAmount)",
+      "BT-121 (VATEX-EU-AE)"
+    ],
+    "schematronRule": "Reverse Charge (Category AE, 0%) requires Seller VAT ID, Buyer VAT ID, exact BasisAmount, and ExemptionReason/Code VATEX-EU-AE",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-ae-08",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-ae-08",
+      "de": "https://facturx.prestasoo.com/de/errors/br-ae-08"
+    }
+  },
+  {
+    "slug": "br-e-08",
+    "code": "BR-E-08",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "vat",
+    "affectedTerms": [
+      "BT-118 (CategoryCode = E)",
+      "BT-120 (ExemptionReason)",
+      "BT-116 (BasisAmount)"
+    ],
+    "schematronRule": "VAT-exempt supply (Category E, 0%) requires exact BasisAmount (BT-116) and a mandatory ExemptionReason (BT-120) such as Art. 293 B du CGI or § 19 UStG",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-e-08",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-e-08",
+      "de": "https://facturx.prestasoo.com/de/errors/br-e-08"
+    }
+  },
+  {
+    "slug": "br-g-08",
+    "code": "BR-G-08",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "vat",
+    "affectedTerms": [
+      "BT-118 (CategoryCode = G)",
+      "BT-31 (Seller VAT ID)",
+      "BT-121 (VATEX-EU-G)"
+    ],
+    "schematronRule": "Export outside the EU (Category G, 0%) requires Seller VAT ID (BT-31), exact BasisAmount (BT-116), and VATEX-EU-G exemption reason",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-g-08",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-g-08",
+      "de": "https://facturx.prestasoo.com/de/errors/br-g-08"
+    }
+  },
+  {
+    "slug": "br-fr-01",
+    "code": "BR-FR-01",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-1 (Invoice Number / ExchangedDocument ID)"
+    ],
+    "schematronRule": "BT-1 length must be <= 35 characters and contain only allowed identifier characters (no leading/trailing whitespace)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-01",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-01",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-01"
+    }
+  },
+  {
+    "slug": "br-fr-10",
+    "code": "BR-FR-10",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-30 (Seller Legal ID / SIREN)",
+      "BT-47 (Buyer Legal ID / SIREN)"
+    ],
+    "schematronRule": "French Seller (and French B2B Buyer) must carry a valid 9-digit SIREN (schemeID='0002') passing Luhn checksum",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-10",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-10",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-10"
+    }
+  },
+  {
+    "slug": "br-fr-co-09",
+    "code": "BR-FR-CO-09",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-23 (B2 / S2 / M2)",
+      "BT-9 (DueDateDateTime)",
+      "BT-113 (TotalPrepaidAmount)"
+    ],
+    "schematronRule": "When French BT-23 indicates an already-paid invoice (B2/S2/M2), DueDateDateTime (BT-9) must still be populated alongside TotalPrepaidAmount = GrandTotal",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-co-09",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-co-09",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-co-09"
+    }
+  },
+  {
+    "slug": "br-fr-23",
+    "code": "BR-FR-23",
+    "standard": "AFNOR XP Z12-012 (France 2026–2027)",
+    "category": "french",
+    "affectedTerms": [
+      "BT-23 (BusinessProcessSpecifiedDocumentContextParameter)",
+      "B1 / S1 / M1 / B2 / S2 / M2"
+    ],
+    "schematronRule": "French B2B Factur-X invoices must declare a valid French billing framework code in BT-23 (B1/S1/M1 or B2/S2/M2)",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-fr-23",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-fr-23",
+      "de": "https://facturx.prestasoo.com/de/errors/br-fr-23"
+    }
+  },
+  {
+    "slug": "pdfa-output-intent",
+    "code": "PDFA-3B-ICC",
+    "standard": "ISO 19005-3 (PDF/A-3 & Factur-X XMP)",
+    "category": "pdfa",
+    "affectedTerms": [
+      "ISO 19005-3 §6.2.4 (OutputIntent)",
+      "sRGB ICC Profile",
+      "Embedded Fonts"
+    ],
+    "schematronRule": "A valid Factur-X / ZUGFeRD PDF must conform to ISO 19005-3 (PDF/A-3b or 3u) with embedded fonts and a DeviceRGB / sRGB OutputIntent",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/pdfa-output-intent",
+      "fr": "https://facturx.prestasoo.com/fr/errors/pdfa-output-intent",
+      "de": "https://facturx.prestasoo.com/de/errors/pdfa-output-intent"
+    }
+  },
+  {
+    "slug": "pdfa-xmp-facturx",
+    "code": "PDFA-XMP-FX",
+    "standard": "ISO 19005-3 (PDF/A-3 & Factur-X XMP)",
+    "category": "pdfa",
+    "affectedTerms": [
+      "fx:DocumentFileName (factur-x.xml)",
+      "fx:ConformanceLevel (EN 16931)",
+      "pdfaExtension:schemas"
+    ],
+    "schematronRule": "PDF/A-3 XMP metadata must declare the Factur-X / ZUGFeRD pdfaExtension schema, DocumentFileName='factur-x.xml', and exact ConformanceLevel",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/pdfa-xmp-facturx",
+      "fr": "https://facturx.prestasoo.com/fr/errors/pdfa-xmp-facturx",
+      "de": "https://facturx.prestasoo.com/de/errors/pdfa-xmp-facturx"
+    }
+  },
+  {
+    "slug": "br-25",
+    "code": "BR-25",
+    "standard": "EN 16931-1 (CII D22B)",
+    "category": "arithmetic",
+    "affectedTerms": [
+      "BT-153 (Item Name)",
+      "BT-129 (Invoiced Quantity)",
+      "BT-146 (Item Net Price)"
+    ],
+    "schematronRule": "Every invoice line (BG-25) must contain a non-empty Item Name (BT-153), a valid BilledQuantity with UN/ECE unitCode (e.g. C62), and a non-negative net price",
+    "urls": {
+      "en": "https://facturx.prestasoo.com/errors/br-25",
+      "fr": "https://facturx.prestasoo.com/fr/errors/br-25",
+      "de": "https://facturx.prestasoo.com/de/errors/br-25"
+    }
+  }
+]

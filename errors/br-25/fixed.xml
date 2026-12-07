@@ -1,0 +1,11 @@
+<!-- BR-25 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-25 -->
+<ram:IncludedSupplyChainTradeLineItem>
+  <ram:SpecifiedTradeProduct>
+    <!-- ✅ VALID EN 16931: Non-empty BT-153 Item Name + UN/ECE Rec 20 unitCode="C62" -->
+    <ram:Name>Cafetière Pro Inox (SKU-01)</ram:Name>
+  </ram:SpecifiedTradeProduct>
+  <ram:SpecifiedLineTradeDelivery>
+    <ram:BilledQuantity unitCode="C62">1</ram:BilledQuantity>
+  </ram:SpecifiedLineTradeDelivery>
+</ram:IncludedSupplyChainTradeLineItem>

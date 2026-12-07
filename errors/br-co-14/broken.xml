@@ -1,0 +1,25 @@
+<!-- BR-CO-14 (EN 16931-1 (CII D22B)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-co-14 -->
+<!-- VAT breakdown: 20% VAT = 20.00 + 5.5% VAT = 2.75 => sum = 22.75 -->
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>20.00</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <ram:BasisAmount>100.00</ram:BasisAmount>
+  <ram:CategoryCode>S</ram:CategoryCode>
+  <ram:RateApplicablePercent>20</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>
+<ram:ApplicableTradeTax>
+  <ram:CalculatedAmount>2.75</ram:CalculatedAmount>
+  <ram:TypeCode>VAT</ram:TypeCode>
+  <ram:BasisAmount>50.00</ram:BasisAmount>
+  <ram:CategoryCode>S</ram:CategoryCode>
+  <ram:RateApplicablePercent>5.5</ram:RateApplicablePercent>
+</ram:ApplicableTradeTax>
+<ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+  <ram:LineTotalAmount>150.00</ram:LineTotalAmount>
+  <ram:TaxBasisTotalAmount>150.00</ram:TaxBasisTotalAmount>
+  <!-- ❌ INVALID BR-CO-14: 20.00 + 2.75 = 22.75, not 22.76 -->
+  <ram:TaxTotalAmount currencyID="EUR">22.76</ram:TaxTotalAmount>
+  <ram:GrandTotalAmount>172.76</ram:GrandTotalAmount>
+  <ram:DuePayableAmount>172.76</ram:DuePayableAmount>
+</ram:SpecifiedTradeSettlementHeaderMonetarySummation>

@@ -1,0 +1,8 @@
+<!-- PDFA-3B-ICC (ISO 19005-3 (PDF/A-3 & Factur-X XMP)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/pdfa-output-intent -->
+<!-- ✅ VALID ISO 19005-3 PDF/A-3b (Mustangproject + Ghostscript sRGB OutputIntent) -->
+/Catalog <<
+  /Type /Catalog
+  /OutputIntents [ << /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier (sRGB) /DestOutputProfile {icc_PDFA} >> ]
+  /AF [ << /F (factur-x.xml) /AFRelationship /Alternative >> ]
+>>

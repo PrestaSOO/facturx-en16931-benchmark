@@ -1,0 +1,18 @@
+<!-- BR-FR-13 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-13 -->
+<!-- ❌ INVALID BR-FR-13: SellerTradeParty has no URIUniversalCommunication (missing BT-34) -->
+<ram:SellerTradeParty>
+  <ram:Name>Atelier Lumière SAS</ram:Name>
+  <ram:SpecifiedLegalOrganization>
+    <ram:ID schemeID="0002">552100554</ram:ID>
+  </ram:SpecifiedLegalOrganization>
+  <ram:PostalTradeAddress>
+    <ram:PostcodeCode>75004</ram:PostcodeCode>
+    <ram:LineOne>14 Rue de Rivoli</ram:LineOne>
+    <ram:CityName>Paris</ram:CityName>
+    <ram:CountryID>FR</ram:CountryID>
+  </ram:PostalTradeAddress>
+  <ram:SpecifiedTaxRegistration>
+    <ram:ID schemeID="VA">FR96552100554</ram:ID>
+  </ram:SpecifiedTaxRegistration>
+</ram:SellerTradeParty>

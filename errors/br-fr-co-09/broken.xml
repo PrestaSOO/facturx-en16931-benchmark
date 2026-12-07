@@ -1,0 +1,10 @@
+<!-- BR-FR-CO-09 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-co-09 -->
+<ram:ApplicableHeaderTradeSettlement>
+  <!-- ❌ INVALID BR-FR-CO-09_BT-23-3: BT-23 is B2 (already paid) but SpecifiedTradePaymentTerms / DueDateDateTime is omitted -->
+  <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    <ram:GrandTotalAmount>120.00</ram:GrandTotalAmount>
+    <ram:TotalPrepaidAmount>120.00</ram:TotalPrepaidAmount>
+    <ram:DuePayableAmount>0.00</ram:DuePayableAmount>
+  </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+</ram:ApplicableHeaderTradeSettlement>

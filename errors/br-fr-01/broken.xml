@@ -1,0 +1,7 @@
+<!-- BR-FR-01 (AFNOR XP Z12-012 (France 2026–2027)) — Broken Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-fr-01 -->
+<rsm:ExchangedDocument>
+  <!-- ❌ INVALID BR-FR-01: 44 characters (> 35-char French PPF/PA limit) -->
+  <ram:ID>FACTURE-ECOMMERCE-BOUTIQUE-PARIS-2026-000142</ram:ID>
+  <ram:TypeCode>380</ram:TypeCode>
+</rsm:ExchangedDocument>

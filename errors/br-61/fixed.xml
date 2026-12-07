@@ -1,0 +1,14 @@
+<!-- BR-61 (EN 16931-1 (CII D22B)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/br-61 -->
+<!-- ✅ VALID EN 16931 Option A (Bank transfer): include Payee IBAN (BT-84) -->
+<ram:SpecifiedTradeSettlementPaymentMeans>
+  <ram:TypeCode>58</ram:TypeCode>
+  <ram:PayeePartyCreditorFinancialAccount>
+    <ram:IBANID>FR7630006000011234567890189</ram:IBANID>
+  </ram:PayeePartyCreditorFinancialAccount>
+</ram:SpecifiedTradeSettlementPaymentMeans>
+
+<!-- ✅ VALID EN 16931 Option B (Card / Stripe / PayPal — no IBAN needed): use TypeCode 48 (card) or 42 -->
+<ram:SpecifiedTradeSettlementPaymentMeans>
+  <ram:TypeCode>48</ram:TypeCode>
+</ram:SpecifiedTradeSettlementPaymentMeans>

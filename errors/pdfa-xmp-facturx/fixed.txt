@@ -1,0 +1,9 @@
+<!-- PDFA-XMP-FX (ISO 19005-3 (PDF/A-3 & Factur-X XMP)) — Compliant Example -->
+<!-- Guide: https://facturx.prestasoo.com/errors/pdfa-xmp-facturx -->
+<!-- ✅ VALID Factur-X 1.0 / ZUGFeRD 2.3 XMP + pdfaExtension schema declaration -->
+<rdf:Description xmlns:fx="urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#">
+  <fx:DocumentType>INVOICE</fx:DocumentType>
+  <fx:DocumentFileName>factur-x.xml</fx:DocumentFileName>
+  <fx:Version>1.0</fx:Version>
+  <fx:ConformanceLevel>EN 16931</fx:ConformanceLevel>
+</rdf:Description>
